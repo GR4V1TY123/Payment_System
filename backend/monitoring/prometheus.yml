@@ -4,16 +4,16 @@ global:
 scrape_configs:
   - job_name: "api"
     static_configs:
-      - targets: ["host.docker.internal:3000"]
+      - targets: ["api:3000"]
 
   - job_name: "payment_worker"
     static_configs:
-      - targets: ["host.docker.internal:5000"]
+      - targets: ["payment-worker:5000"]
 
   - job_name: "publisher"
     static_configs:
-      - targets: ["host.docker.internal:4000"]
+      - targets: ["publisher:4000"]
 
   - job_name: "mail_worker"
     static_configs:
-      - targets: ["host.docker.internal:6000"]
+      - targets: ["mail-worker:6000"]

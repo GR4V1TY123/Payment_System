@@ -1,6 +1,6 @@
 // Queue operations for payment processing
 import { ConfirmChannel } from "amqplib";
-import connection from "../rabbitmq";
+import connection from "../rabbitmq.js";
 
 const channel: ConfirmChannel = await connection.createConfirmChannel();
 

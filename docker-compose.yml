@@ -1,0 +1,122 @@
+services:
+
+  frontend:
+    image: payment-frontend
+    container_name: payment-frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    image: payment-backend
+    container_name: payment-api
+    command: ["npm", "run", "api"]
+    env_file:
+      - ./backend/.env.docker
+    ports:
+      - "3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - rabbitmq
+      - redis
+    restart: unless-stopped
+
+  publisher:
+    image: payment-backend
+    container_name: payment-publisher
+    command: ["npm", "run", "publisher"]
+    env_file:
+      - ./backend/.env.docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - rabbitmq
+      - redis
+    restart: unless-stopped
+
+  payment-worker:
+    image: payment-backend
+    container_name: payment-worker
+    command: ["npm", "run", "pworker"]
+    env_file:
+      - ./backend/.env.docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - rabbitmq
+      - redis
+    restart: unless-stopped
+
+  mail-worker:
+    image: payment-backend
+    container_name: payment-mail-worker
+    command: ["npm", "run", "mworker"]
+    env_file:
+      - ./backend/.env.docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - rabbitmq
+      - redis
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: payment-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+
+  redis:
+    image: redis:latest
+    container_name: payment-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: payment-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./backend/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: payment-grafana
+    ports:
+      - "3005:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+
+  rabbitmq_data:
+    external: true
+    name: e8790045a11e7d952b898865373c049fd3aa4f0c16cc5a8e0c8c1457b68b7822
+
+  redis_data:
+    external: true
+    name: d254455efe40fc4f533e1ee0c2d42fb687387dbde4d9c570ffe1d16e5649ff29
+      
+  prometheus_data:
+    external: true
+    name: paymentsystem_prometheus_data
+      
+  grafana_data:
+    external: true
+    name: paymentsystem_grafana_data

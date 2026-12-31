@@ -1,13 +1,13 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { runQuery } from "../utils/query";
-import { createAccountQuery, getAccountInfoQuery, getPaymentHistoryQuery, getTransactionHistoryQuery } from "../query/accountQueries";
-import { createPaymentQuery } from "../query/paymentQueries";
-import { pool } from "../messaging/db";
-import { createOutboxEntryQuery } from "../query/outboxQueries";
-import { apiLogger } from "../utils/logger";
+import { runQuery } from "../utils/query.js";
+import { createAccountQuery, getAccountInfoQuery, getPaymentHistoryQuery, getTransactionHistoryQuery } from "../query/accountQueries.js";
+import { createPaymentQuery } from "../query/paymentQueries.js";
+import { pool } from "../messaging/db.js";
+import { createOutboxEntryQuery } from "../query/outboxQueries.js";
+import { apiLogger } from "../utils/logger.js";
 import * as argon2 from "argon2";
-import { addClient } from "../utils/sse";
-import { accountsActive, accountsCreated, paymentsCreated } from "../utils/metrics";
+import { addClient } from "../utils/sse.js";
+import { accountsActive, accountsCreated, paymentsCreated } from "../utils/metrics.js";
 
 const createAccount = async (
     request: FastifyRequest<{

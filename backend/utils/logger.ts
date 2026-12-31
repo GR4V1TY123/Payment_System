@@ -23,15 +23,6 @@ const serviceLogStreams = Object.fromEntries(
     ])
 );
 
-const prettyStream = pino.transport({
-    target: "pino-pretty",
-    options: {
-        colorize: true,
-        translateTime: "SYS:standard",
-        ignore: "pid,hostname",
-    },
-});
-
 const serviceStreams = Object.entries(serviceLogStreams).map(
     ([service, stream]) => ({
         stream: {
@@ -50,25 +41,29 @@ const serviceStreams = Object.entries(serviceLogStreams).map(
     })
 );
 
-export const baseLogger = pino(
-    {
+export const baseLogger = process.env.NODE_ENV === "production"
+    ? pino({
         level: process.env.LOG_LEVEL ?? "info",
-    },
-    pino.multistream([
-        // Pretty logs in terminal
+    })
+    : pino(
         {
-            stream: prettyStream,
+            level: process.env.LOG_LEVEL ?? "info",
         },
-
-        // All logs
-        {
-            stream: combinedLogStream,
-        },
-
-        // Service-specific logs
-        ...serviceStreams,
-    ])
-);
+        pino.multistream([
+            {
+                stream: pino.transport({
+                    target: "pino-pretty",
+                    options: {
+                        colorize: true,
+                        translateTime: "SYS:standard",
+                        ignore: "pid,hostname",
+                    },
+                }),
+            },
+            { stream: combinedLogStream },
+            ...serviceStreams,
+        ])
+    );
 
 const paymentQueueLogger = baseLogger.child({
     service: "paymentQueue",

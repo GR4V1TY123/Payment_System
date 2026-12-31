@@ -1,6 +1,6 @@
 
-import { createPayment, getPaymentDetails } from "../controllers/payment";
-import { paymentSchema } from "../schemas/bodySchemas";
+import { createPayment, getPaymentDetails } from "../controllers/payment.js";
+import { paymentSchema } from "../schemas/bodySchemas.js";
 import type { FastifyInstance } from "fastify";
 
 export default async function paymentRoutes(

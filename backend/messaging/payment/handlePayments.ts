@@ -1,9 +1,9 @@
-import { pool } from "../../messaging/db";
-import { creditAccountBalanceQuery, debitAccountBalanceQuery, getAccountInfoQuery, getAccountInfowithLockQuery } from "../../query/accountQueries";
-import { createLedgerEntryQuery, getPaymentByIdQuery, updatePaymentStatusQuery } from "../../query/paymentQueries";
-import { databaseLogger } from "../../utils/logger";
-import { paymentsAmount, paymentsDuration } from "../../utils/metrics";
-import { lockQuery } from "../../utils/query";
+import { pool } from "../db.js";
+import { creditAccountBalanceQuery, debitAccountBalanceQuery, getAccountInfoQuery, getAccountInfowithLockQuery } from "../../query/accountQueries.js";
+import { createLedgerEntryQuery, getPaymentByIdQuery, updatePaymentStatusQuery } from "../../query/paymentQueries.js";
+import { databaseLogger } from "../../utils/logger.js";
+import { paymentsAmount, paymentsDuration } from "../../utils/metrics.js";
+import { lockQuery } from "../../utils/query.js";
 
 export const handlePayment = async (paymentId: bigint, payment_type: string) => {
     try {

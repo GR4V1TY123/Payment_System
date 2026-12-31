@@ -1,9 +1,9 @@
-import { getPaymentDetailsWithNamesQuery } from "../../query/paymentQueries";
-import { mailLogger } from "../../utils/logger";
-import { mailsDuration } from "../../utils/metrics";
-import { prepareMail } from "../../utils/prepareMail";
-import { pool } from "../db";
-import { mailServer } from "./worker";
+import { getPaymentDetailsWithNamesQuery } from "../../query/paymentQueries.js";
+import { mailLogger } from "../../utils/logger.js";
+import { mailsDuration } from "../../utils/metrics.js";
+import { prepareMail } from "../../utils/prepareMail.js";
+import { pool } from "../db.js";
+import { mailServer } from "./worker.js";
 
 export const handleMail = async (payment_id: bigint, recipent_email: string) => {
     const startTime = Date.now();

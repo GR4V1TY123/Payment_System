@@ -1,5 +1,5 @@
-import { createAccount, depositPayment, getAccountEvents, getAccountInfo, getPaymentHistory, getTransactionHistory, login, logout } from "../controllers/account";
-import { accountSchema, paymentSchema } from "../schemas/bodySchemas";
+import { createAccount, depositPayment, getAccountEvents, getAccountInfo, getPaymentHistory, getTransactionHistory, login, logout } from "../controllers/account.js";
+import { accountSchema, paymentSchema } from "../schemas/bodySchemas.js";
 import type { FastifyInstance } from "fastify";
 
 export default async function accountRoutes(

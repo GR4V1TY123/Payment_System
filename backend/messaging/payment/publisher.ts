@@ -1,9 +1,9 @@
 // get unpublished payments from the outbox table and publish them to the payment queue
-import { pool } from "../db";
-import { publishToQueue } from "./sendToQueue";
-import { getUnpublishedOutboxEntriesQuery, incrementAttemptCountQuery, updateOutboxEntryAsPublishedQuery } from "../../query/outboxQueries";
-import { publisherLogger } from "../../utils/logger";
-import { outboxFailed, outboxPublished, outboxRetried } from "../../utils/metrics";
+import { pool } from "../db.js";
+import { publishToQueue } from "./sendToQueue.js";
+import { getUnpublishedOutboxEntriesQuery, incrementAttemptCountQuery, updateOutboxEntryAsPublishedQuery } from "../../query/outboxQueries.js";
+import { publisherLogger } from "../../utils/logger.js";
+import { outboxFailed, outboxPublished, outboxRetried } from "../../utils/metrics.js";
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 

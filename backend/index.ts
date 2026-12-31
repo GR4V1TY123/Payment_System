@@ -4,12 +4,12 @@ import cookie from '@fastify/cookie';
 import jwt from '@fastify/jwt';
 import rateLimiter from '@fastify/rate-limit';
 
-import { buildFastify } from './app';
-import { startRedisSubscriber } from './utils/redis/redisSubsriber';
+import { buildFastify } from './app.js';
+import { startRedisSubscriber } from './utils/redis/redisSubsriber.js';
 
-import paymentRoutes from './apis/payments';
-import accountRoutes from './apis/accounts';
-import { authenticateToken } from './middleware/verifyToken';
+import paymentRoutes from './apis/payments.js';
+import accountRoutes from './apis/accounts.js';
+import { authenticateToken } from './middleware/verifyToken.js';
 
 const apiServer = buildFastify();
 const register = client.register;

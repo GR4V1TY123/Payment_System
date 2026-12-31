@@ -1,15 +1,15 @@
 // worker for processing payments from RabbitMQ queue
 import amqp from 'amqplib';
-import { handlePayment } from './handlePayments';
-import { workerLogger } from '../../utils/logger';
-import { messagesInProgress, messagesProcessed, paymentsDeadLettered, paymentsFailed, paymentsInProgress, paymentsRetried, paymentsSuccessful } from '../../utils/metrics';
-import { buildFastify } from '../../app';
+import { handlePayment } from './handlePayments.js';
+import { workerLogger } from '../../utils/logger.js';
+import { messagesInProgress, messagesProcessed, paymentsDeadLettered, paymentsFailed, paymentsInProgress, paymentsRetried, paymentsSuccessful } from '../../utils/metrics.js';
+import { buildFastify } from '../../app.js';
 import client from 'prom-client';
-import { pool } from '../db';
-import { getPaymentByIdQuery, getPaymentDetailsWithNamesQuery } from '../../query/paymentQueries';
-import { redisPublish } from '../../utils/redis/redisPublisher';
-import connection from '../rabbitmq';
-import { sendToMailQueue } from '../mail/sendToQueue';
+import { pool } from '../db.js';
+import { getPaymentByIdQuery, getPaymentDetailsWithNamesQuery } from '../../query/paymentQueries.js';
+import { redisPublish } from '../../utils/redis/redisPublisher.js';
+import connection from '../rabbitmq.js';
+import { sendToMailQueue } from '../mail/sendToQueue.js';
 
 const MAX_RETRIES = 3;
 

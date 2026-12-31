@@ -1,5 +1,5 @@
-import { pool } from "../messaging/db";
-import { databaseLogger } from "./logger";
+import { pool } from "../messaging/db.js";
+import { databaseLogger } from "./logger.js";
 
 type querySchema = {
     text: string,

@@ -1,10 +1,10 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
-import { runQuery } from "../utils/query";
-import { createPaymentQuery, getPaymentDetailsQuery } from "../query/paymentQueries";
-import { pool } from "../messaging/db";
-import { createOutboxEntryQuery } from "../query/outboxQueries";
-import { apiLogger } from "../utils/logger";
-import { paymentsCreated } from "../utils/metrics";
+import { runQuery } from "../utils/query.js";
+import { createPaymentQuery, getPaymentDetailsQuery } from "../query/paymentQueries.js";
+import { pool } from "../messaging/db.js";
+import { createOutboxEntryQuery } from "../query/outboxQueries.js";
+import { apiLogger } from "../utils/logger.js";
+import { paymentsCreated } from "../utils/metrics.js";
 
 const createPayment = async (
     request: FastifyRequest<{

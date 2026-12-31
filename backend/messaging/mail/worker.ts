@@ -1,10 +1,10 @@
-import { buildFastify } from "../../app";
+import { buildFastify } from "../../app.js";
 import client from 'prom-client';
-import { mailLogger } from "../../utils/logger";
-import { handleMail } from "./handleMail";
-import connection from "../rabbitmq";
-import nodemailerPlugin from '../../plugins/nodemailer'
-import { mailsDeadLettered, mailsFailed, mailsInProgress, mailsRetried, mailsSent, messagesInProgress, messagesProcessed } from "../../utils/metrics";
+import { mailLogger } from "../../utils/logger.js";
+import { handleMail } from "./handleMail.js";
+import connection from "../rabbitmq.js";
+import nodemailerPlugin from '../../plugins/nodemailer.js'
+import { mailsDeadLettered, mailsFailed, mailsInProgress, mailsRetried, mailsSent, messagesInProgress, messagesProcessed } from "../../utils/metrics.js";
 
 const MAX_RETRIES = 3;
 

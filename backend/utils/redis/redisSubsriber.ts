@@ -1,5 +1,5 @@
-import Redis from "ioredis";
-import { sendEvent } from "../sse";
+import { Redis } from "ioredis";
+import { sendEvent } from "../sse.js";
 
 const redisSubscriber = new Redis(
     process.env.REDIS_URL || "redis://localhost:6379"

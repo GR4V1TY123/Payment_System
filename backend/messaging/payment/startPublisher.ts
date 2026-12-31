@@ -1,7 +1,7 @@
 
-import { buildFastify } from '../../app';
-import { publisherLogger } from '../../utils/logger';
-import { fetchAndPublishPayments } from './publisher';
+import { buildFastify } from '../../app.js';
+import { publisherLogger } from '../../utils/logger.js';
+import { fetchAndPublishPayments } from './publisher.js';
 import client from 'prom-client';
 
 const publisherServer = buildFastify();

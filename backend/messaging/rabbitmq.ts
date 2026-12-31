@@ -1,5 +1,5 @@
 import amqp, { ChannelModel } from 'amqplib';
-import { workerLogger } from '../utils/logger';
+import { workerLogger } from '../utils/logger.js';
 
 const RABBITMQ_URL =
     process.env.RABBITMQ_URL ?? 'amqp://localhost:5672';
