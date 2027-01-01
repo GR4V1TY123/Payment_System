@@ -9,6 +9,19 @@ services:
       - api
     restart: unless-stopped
 
+  postgres:
+    image: postgres:18.4
+    container_name: payment-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    restart: unless-stopped
+
   api:
     image: payment-backend
     container_name: payment-api
@@ -17,9 +30,8 @@ services:
       - ./backend/.env.docker
     ports:
       - "3000:3000"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     depends_on:
+      - postgres
       - rabbitmq
       - redis
     restart: unless-stopped
@@ -30,9 +42,8 @@ services:
     command: ["npm", "run", "publisher"]
     env_file:
       - ./backend/.env.docker
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     depends_on:
+      - postgres
       - rabbitmq
       - redis
     restart: unless-stopped
@@ -43,9 +54,8 @@ services:
     command: ["npm", "run", "pworker"]
     env_file:
       - ./backend/.env.docker
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     depends_on:
+      - postgres
       - rabbitmq
       - redis
     restart: unless-stopped
@@ -56,9 +66,8 @@ services:
     command: ["npm", "run", "mworker"]
     env_file:
       - ./backend/.env.docker
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     depends_on:
+      - postgres
       - rabbitmq
       - redis
     restart: unless-stopped
@@ -104,6 +113,8 @@ services:
     restart: unless-stopped
 
 volumes:
+
+  postgres_data:
 
   rabbitmq_data:
     external: true
